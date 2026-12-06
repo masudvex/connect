@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My profile · Connect{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card center">
+    {% include "_card.html" %}
+    <a class="btn" href="/profile/edit">Edit profile</a>
+  </section>
+
+  <section class="card">
+    <h2>Share your profile</h2>
+    <form method="post" action="/profile/share" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% for value, title, desc in [
+        ('private', 'Private', 'Only you can see it.'),
+        ('link', 'Anyone with the link', 'Hidden from search engines; share the secret link below.'),
+        ('public', 'Public', 'Visible at your public address and via the link.')] %}
+      <label class="radio">
+        <input type="radio" name="visibility" value="{{ value }}" {% if profile.visibility == value %}checked{% endif %}>
+        <span><strong>{{ title }}</strong><br><small>{{ desc }}</small></span>
+      </label>
+      {% endfor %}
+      <button class="btn">Save sharing</button>
+    </form>
+
+    {% if profile.visibility != 'private' %}
+    <h3>Secret link</h3>
+    <div class="copy">
+      <input readonly value="{{ share_url }}" aria-label="Secret share link">
+      <button type="button" class="btn small" data-copy="{{ share_url }}">Copy</button>
+    </div>
+    {% if profile.visibility == 'public' %}
+    <h3>Public address</h3>
+    <div class="copy">
+      <input readonly value="{{ public_url }}" aria-label="Public profile link">
+      <button type="button" class="btn small" data-copy="{{ public_url }}">Copy</button>
+    </div>
+    {% endif %}
+    <form method="post" action="/profile/share/regenerate">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="link">Reset secret link (old one stops working)</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<article class="profile">
+  {% if profile.avatar %}
+    <img class="avatar" src="/media/avatars/{{ profile.avatar }}" alt="Photo of {{ profile.display_name }}">
+  {% else %}
+    <div class="avatar placeholder" aria-hidden="true">{{ profile.display_name[:1] | upper }}</div>
+  {% endif %}
+  <h1>{{ profile.display_name }}</h1>
+  <p class="handle">@{{ profile.username }}</p>
+  {% if profile.headline %}<p class="headline">{{ profile.headline }}</p>{% endif %}
+  {% if profile.location %}<p class="muted">{{ profile.location }}</p>{% endif %}
+  {% if profile.bio %}<p class="bio">{{ profile.bio }}</p>{% endif %}
+  <ul class="links">
+    {% if profile.website %}<li><a href="{{ profile.website }}" rel="noopener nofollow ugc" target="_blank">Website</a></li>{% endif %}
+    {% if profile.github %}<li><a href="https://github.com/{{ profile.github | urlencode }}" rel="noopener nofollow" target="_blank">GitHub</a></li>{% endif %}
+    {% if profile.twitter %}<li><a href="https://x.com/{{ profile.twitter | urlencode }}" rel="noopener nofollow" target="_blank">X</a></li>{% endif %}
+    {% if profile.linkedin %}<li><a href="https://www.linkedin.com/in/{{ profile.linkedin | urlencode }}" rel="noopener nofollow" target="_blank">LinkedIn</a></li>{% endif %}
+  </ul>
+</article>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in · Connect{% endblock %}
+{% block content %}
+<form class="card narrow" method="post" action="/login">
+  <h2>Welcome back</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Email
+    <input type="email" name="email" value="{{ email }}" required autocomplete="email">
+  </label>
+  <label>Password
+    <input type="password" name="password" required autocomplete="current-password">
+  </label>
+  <button class="btn">Log in</button>
+  <p class="muted">New here? <a href="/register">Create an account</a></p>
+</form>
+{% endblock %}

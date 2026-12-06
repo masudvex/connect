@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Edit profile · Connect{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Edit your profile</h2>
+
+  <div class="avatar-row">
+    {% if profile.avatar %}
+      <img class="avatar small" src="/media/avatars/{{ profile.avatar }}" alt="Current photo">
+      <form method="post" action="/profile/avatar/delete">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="link">Remove photo</button>
+      </form>
+    {% else %}
+      <div class="avatar small placeholder" aria-hidden="true">{{ (values.display_name or profile.username)[:1] | upper }}</div>
+    {% endif %}
+  </div>
+
+  <form method="post" action="/profile/edit" enctype="multipart/form-data" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label>Photo (JPG, PNG or WEBP, max 5 MB)
+      <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp">
+    </label>
+    {% if errors.avatar %}<p class="error">{{ errors.avatar }}</p>{% endif %}
+
+    <label>Name <input name="display_name" value="{{ values.display_name }}" required maxlength="60"></label>
+    {% if errors.display_name %}<p class="error">{{ errors.display_name }}</p>{% endif %}
+
+    <label>Headline <input name="headline" value="{{ values.headline }}" maxlength="100" placeholder="Designer at Acme"></label>
+    {% if errors.headline %}<p class="error">{{ errors.headline }}</p>{% endif %}
+
+    <label>Location <input name="location" value="{{ values.location }}" maxlength="80"></label>
+    {% if errors.location %}<p class="error">{{ errors.location }}</p>{% endif %}
+
+    <label>About <textarea name="bio" rows="5" maxlength="1000">{{ values.bio }}</textarea></label>
+    {% if errors.bio %}<p class="error">{{ errors.bio }}</p>{% endif %}
+
+    <label>Website <input name="website" value="{{ values.website }}" maxlength="200" placeholder="https://example.com"></label>
+    {% if errors.website %}<p class="error">{{ errors.website }}</p>{% endif %}
+
+    <label>GitHub handle <input name="github" value="{{ values.github }}" maxlength="40"></label>
+    {% if errors.github %}<p class="error">{{ errors.github }}</p>{% endif %}
+    <label>X / Twitter handle <input name="twitter" value="{{ values.twitter }}" maxlength="40"></label>
+    {% if errors.twitter %}<p class="error">{{ errors.twitter }}</p>{% endif %}
+    <label>LinkedIn handle <input name="linkedin" value="{{ values.linkedin }}" maxlength="40"></label>
+    {% if errors.linkedin %}<p class="error">{{ errors.linkedin }}</p>{% endif %}
+
+    <div class="row">
+      <button class="btn">Save</button>
+      <a href="/dashboard">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.display_name }} · Connect{% endblock %}
+{% block content %}
+<div class="card center">
+  {% if is_owner %}<p class="muted">Preview. <a href="/dashboard">Back to dashboard</a></p>{% endif %}
+  {% include "_card.html" %}
+</div>
+{% endblock %}
